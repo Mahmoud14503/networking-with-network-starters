@@ -34,6 +34,7 @@ public class NetworkStarter : MonoBehaviour
             NetworkManager.Singleton.StartServer();
             Debug.Log("[NET] Dedicated server listening on 0.0.0.0:7777");
             if (FindAnyObjectByType<VirtualCameraRig>() == null) gameObject.AddComponent<VirtualCameraRig>();
+            gameObject.AddComponent<AdminPanel>();
             return;
         }
         transport.SetConnectionData("192.168.0.100", 7777);
